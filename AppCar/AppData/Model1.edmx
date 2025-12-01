@@ -1,0 +1,1002 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="Хранилище Motor_companyModel" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="auto">
+          <Key>
+            <PropertyRef Name="autoID" />
+          </Key>
+          <Property Name="autoID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="gosnomer" Type="nvarchar" MaxLength="50" />
+          <Property Name="brand" Type="nvarchar" MaxLength="50" />
+          <Property Name="model" Type="nvarchar" MaxLength="50" />
+          <Property Name="year" Type="int" />
+          <Property Name="probeg" Type="int" />
+          <Property Name="auto_statusID" Type="int" />
+          <Property Name="auto_typeID" Type="int" />
+        </EntityType>
+        <EntityType Name="auto_status">
+          <Key>
+            <PropertyRef Name="auto_statusID" />
+          </Key>
+          <Property Name="auto_statusID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="status" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="auto_type">
+          <Key>
+            <PropertyRef Name="auto_typeID" />
+          </Key>
+          <Property Name="auto_typeID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="auto_type" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="client">
+          <Key>
+            <PropertyRef Name="clientID" />
+          </Key>
+          <Property Name="clientID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="client_typeID" Type="int" />
+          <Property Name="company_nameID" Type="int" />
+          <Property Name="contact_person" Type="nvarchar" MaxLength="50" />
+          <Property Name="phone_number" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="client_type">
+          <Key>
+            <PropertyRef Name="client_typeID" />
+          </Key>
+          <Property Name="client_typeID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="client_type" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="company_name">
+          <Key>
+            <PropertyRef Name="company_nameID" />
+          </Key>
+          <Property Name="company_nameID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="company_name" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="driver">
+          <Key>
+            <PropertyRef Name="driverID" />
+          </Key>
+          <Property Name="driverID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="name" Type="nvarchar" MaxLength="50" />
+          <Property Name="surname" Type="nvarchar" MaxLength="50" />
+          <Property Name="birthday_date" Type="date" />
+          <Property Name="driving_license_category" Type="nvarchar" MaxLength="50" />
+          <Property Name="experience" Type="int" />
+        </EntityType>
+        <EntityType Name="order">
+          <Key>
+            <PropertyRef Name="orderID" />
+          </Key>
+          <Property Name="orderID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="clientID" Type="int" />
+          <Property Name="tripID" Type="int" />
+          <Property Name="price" Type="nvarchar" MaxLength="50" />
+          <Property Name="date" Type="date" />
+          <Property Name="order_statusID" Type="int" />
+          <Property Name="payment_typeID" Type="int" />
+          <Property Name="userID" Type="int" />
+        </EntityType>
+        <EntityType Name="order_status">
+          <Key>
+            <PropertyRef Name="order_statusID" />
+          </Key>
+          <Property Name="order_statusID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="order_status" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="payment_type">
+          <Key>
+            <PropertyRef Name="payment_typeID" />
+          </Key>
+          <Property Name="payment_typeID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="payment_type" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="Roles">
+          <Key>
+            <PropertyRef Name="roleID" />
+          </Key>
+          <Property Name="roleID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="role" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="route">
+          <Key>
+            <PropertyRef Name="routeID" />
+          </Key>
+          <Property Name="routeID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="start_point" Type="nvarchar" MaxLength="50" />
+          <Property Name="end_point" Type="nvarchar" MaxLength="50" />
+          <Property Name="distance" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="sysdiagrams">
+          <Key>
+            <PropertyRef Name="diagram_id" />
+          </Key>
+          <Property Name="name" Type="nvarchar" MaxLength="128" Nullable="false" />
+          <Property Name="principal_id" Type="int" Nullable="false" />
+          <Property Name="diagram_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="version" Type="int" />
+          <Property Name="definition" Type="varbinary(max)" />
+        </EntityType>
+        <EntityType Name="trip">
+          <Key>
+            <PropertyRef Name="tripID" />
+          </Key>
+          <Property Name="tripID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="date_trip" Type="date" />
+          <Property Name="driverID" Type="int" />
+          <Property Name="autoID" Type="int" />
+          <Property Name="routeID" Type="int" />
+          <Property Name="trip_statusID" Type="int" />
+        </EntityType>
+        <EntityType Name="trip_status">
+          <Key>
+            <PropertyRef Name="trip_statusID" />
+          </Key>
+          <Property Name="trip_statusID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="trip_status" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="Users">
+          <Key>
+            <PropertyRef Name="userID" />
+          </Key>
+          <Property Name="userID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Name" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Surname" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Login" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Password" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="roleID" Type="int" Nullable="false" />
+        </EntityType>
+        <Association Name="FK_auto_auto_status">
+          <End Role="auto_status" Type="Self.auto_status" Multiplicity="0..1" />
+          <End Role="auto" Type="Self.auto" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="auto_status">
+              <PropertyRef Name="auto_statusID" />
+            </Principal>
+            <Dependent Role="auto">
+              <PropertyRef Name="auto_statusID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_auto_auto_type">
+          <End Role="auto_type" Type="Self.auto_type" Multiplicity="0..1" />
+          <End Role="auto" Type="Self.auto" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="auto_type">
+              <PropertyRef Name="auto_typeID" />
+            </Principal>
+            <Dependent Role="auto">
+              <PropertyRef Name="auto_typeID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_client_client_type">
+          <End Role="client_type" Type="Self.client_type" Multiplicity="0..1" />
+          <End Role="client" Type="Self.client" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="client_type">
+              <PropertyRef Name="client_typeID" />
+            </Principal>
+            <Dependent Role="client">
+              <PropertyRef Name="client_typeID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_client_company_name">
+          <End Role="company_name" Type="Self.company_name" Multiplicity="0..1" />
+          <End Role="client" Type="Self.client" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="company_name">
+              <PropertyRef Name="company_nameID" />
+            </Principal>
+            <Dependent Role="client">
+              <PropertyRef Name="company_nameID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_order_client">
+          <End Role="client" Type="Self.client" Multiplicity="0..1" />
+          <End Role="order" Type="Self.order" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="client">
+              <PropertyRef Name="clientID" />
+            </Principal>
+            <Dependent Role="order">
+              <PropertyRef Name="clientID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_order_order_status">
+          <End Role="order_status" Type="Self.order_status" Multiplicity="0..1" />
+          <End Role="order" Type="Self.order" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="order_status">
+              <PropertyRef Name="order_statusID" />
+            </Principal>
+            <Dependent Role="order">
+              <PropertyRef Name="order_statusID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_order_payment_type">
+          <End Role="payment_type" Type="Self.payment_type" Multiplicity="0..1" />
+          <End Role="order" Type="Self.order" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="payment_type">
+              <PropertyRef Name="payment_typeID" />
+            </Principal>
+            <Dependent Role="order">
+              <PropertyRef Name="payment_typeID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_order_trip">
+          <End Role="trip" Type="Self.trip" Multiplicity="0..1" />
+          <End Role="order" Type="Self.order" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="trip">
+              <PropertyRef Name="tripID" />
+            </Principal>
+            <Dependent Role="order">
+              <PropertyRef Name="tripID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_order_Users">
+          <End Role="Users" Type="Self.Users" Multiplicity="0..1" />
+          <End Role="order" Type="Self.order" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Users">
+              <PropertyRef Name="userID" />
+            </Principal>
+            <Dependent Role="order">
+              <PropertyRef Name="userID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_trip_auto">
+          <End Role="auto" Type="Self.auto" Multiplicity="0..1" />
+          <End Role="trip" Type="Self.trip" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="auto">
+              <PropertyRef Name="autoID" />
+            </Principal>
+            <Dependent Role="trip">
+              <PropertyRef Name="autoID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_trip_driver">
+          <End Role="driver" Type="Self.driver" Multiplicity="0..1" />
+          <End Role="trip" Type="Self.trip" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="driver">
+              <PropertyRef Name="driverID" />
+            </Principal>
+            <Dependent Role="trip">
+              <PropertyRef Name="driverID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_trip_route">
+          <End Role="route" Type="Self.route" Multiplicity="0..1" />
+          <End Role="trip" Type="Self.trip" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="route">
+              <PropertyRef Name="routeID" />
+            </Principal>
+            <Dependent Role="trip">
+              <PropertyRef Name="routeID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_trip_trip_status">
+          <End Role="trip_status" Type="Self.trip_status" Multiplicity="0..1" />
+          <End Role="trip" Type="Self.trip" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="trip_status">
+              <PropertyRef Name="trip_statusID" />
+            </Principal>
+            <Dependent Role="trip">
+              <PropertyRef Name="trip_statusID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Users_Roles">
+          <End Role="Roles" Type="Self.Roles" Multiplicity="1" />
+          <End Role="Users" Type="Self.Users" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Roles">
+              <PropertyRef Name="roleID" />
+            </Principal>
+            <Dependent Role="Users">
+              <PropertyRef Name="roleID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="Хранилище Motor_companyModelContainer">
+          <EntitySet Name="auto" EntityType="Self.auto" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="auto_status" EntityType="Self.auto_status" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="auto_type" EntityType="Self.auto_type" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="client" EntityType="Self.client" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="client_type" EntityType="Self.client_type" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="company_name" EntityType="Self.company_name" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="driver" EntityType="Self.driver" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="order" EntityType="Self.order" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="order_status" EntityType="Self.order_status" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="payment_type" EntityType="Self.payment_type" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Roles" EntityType="Self.Roles" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="route" EntityType="Self.route" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="trip" EntityType="Self.trip" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="trip_status" EntityType="Self.trip_status" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Users" EntityType="Self.Users" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK_auto_auto_status" Association="Self.FK_auto_auto_status">
+            <End Role="auto_status" EntitySet="auto_status" />
+            <End Role="auto" EntitySet="auto" />
+          </AssociationSet>
+          <AssociationSet Name="FK_auto_auto_type" Association="Self.FK_auto_auto_type">
+            <End Role="auto_type" EntitySet="auto_type" />
+            <End Role="auto" EntitySet="auto" />
+          </AssociationSet>
+          <AssociationSet Name="FK_client_client_type" Association="Self.FK_client_client_type">
+            <End Role="client_type" EntitySet="client_type" />
+            <End Role="client" EntitySet="client" />
+          </AssociationSet>
+          <AssociationSet Name="FK_client_company_name" Association="Self.FK_client_company_name">
+            <End Role="company_name" EntitySet="company_name" />
+            <End Role="client" EntitySet="client" />
+          </AssociationSet>
+          <AssociationSet Name="FK_order_client" Association="Self.FK_order_client">
+            <End Role="client" EntitySet="client" />
+            <End Role="order" EntitySet="order" />
+          </AssociationSet>
+          <AssociationSet Name="FK_order_order_status" Association="Self.FK_order_order_status">
+            <End Role="order_status" EntitySet="order_status" />
+            <End Role="order" EntitySet="order" />
+          </AssociationSet>
+          <AssociationSet Name="FK_order_payment_type" Association="Self.FK_order_payment_type">
+            <End Role="payment_type" EntitySet="payment_type" />
+            <End Role="order" EntitySet="order" />
+          </AssociationSet>
+          <AssociationSet Name="FK_order_trip" Association="Self.FK_order_trip">
+            <End Role="trip" EntitySet="trip" />
+            <End Role="order" EntitySet="order" />
+          </AssociationSet>
+          <AssociationSet Name="FK_order_Users" Association="Self.FK_order_Users">
+            <End Role="Users" EntitySet="Users" />
+            <End Role="order" EntitySet="order" />
+          </AssociationSet>
+          <AssociationSet Name="FK_trip_auto" Association="Self.FK_trip_auto">
+            <End Role="auto" EntitySet="auto" />
+            <End Role="trip" EntitySet="trip" />
+          </AssociationSet>
+          <AssociationSet Name="FK_trip_driver" Association="Self.FK_trip_driver">
+            <End Role="driver" EntitySet="driver" />
+            <End Role="trip" EntitySet="trip" />
+          </AssociationSet>
+          <AssociationSet Name="FK_trip_route" Association="Self.FK_trip_route">
+            <End Role="route" EntitySet="route" />
+            <End Role="trip" EntitySet="trip" />
+          </AssociationSet>
+          <AssociationSet Name="FK_trip_trip_status" Association="Self.FK_trip_trip_status">
+            <End Role="trip_status" EntitySet="trip_status" />
+            <End Role="trip" EntitySet="trip" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Users_Roles" Association="Self.FK_Users_Roles">
+            <End Role="Roles" EntitySet="Roles" />
+            <End Role="Users" EntitySet="Users" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="Motor_companyModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="auto">
+          <Key>
+            <PropertyRef Name="autoID" />
+          </Key>
+          <Property Name="autoID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="gosnomer" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="brand" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="model" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="year" Type="Int32" />
+          <Property Name="probeg" Type="Int32" />
+          <Property Name="auto_statusID" Type="Int32" />
+          <Property Name="auto_typeID" Type="Int32" />
+          <NavigationProperty Name="auto_status" Relationship="Self.FK_auto_auto_status" FromRole="auto" ToRole="auto_status" />
+          <NavigationProperty Name="auto_type" Relationship="Self.FK_auto_auto_type" FromRole="auto" ToRole="auto_type" />
+          <NavigationProperty Name="trip" Relationship="Self.FK_trip_auto" FromRole="auto" ToRole="trip" />
+        </EntityType>
+        <EntityType Name="auto_status">
+          <Key>
+            <PropertyRef Name="auto_statusID" />
+          </Key>
+          <Property Name="auto_statusID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="status" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="auto" Relationship="Self.FK_auto_auto_status" FromRole="auto_status" ToRole="auto" />
+        </EntityType>
+        <EntityType Name="auto_type">
+          <Key>
+            <PropertyRef Name="auto_typeID" />
+          </Key>
+          <Property Name="auto_typeID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="auto_type1" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="auto" Relationship="Self.FK_auto_auto_type" FromRole="auto_type" ToRole="auto" />
+        </EntityType>
+        <EntityType Name="client">
+          <Key>
+            <PropertyRef Name="clientID" />
+          </Key>
+          <Property Name="clientID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="client_typeID" Type="Int32" />
+          <Property Name="company_nameID" Type="Int32" />
+          <Property Name="contact_person" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="phone_number" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="client_type" Relationship="Self.FK_client_client_type" FromRole="client" ToRole="client_type" />
+          <NavigationProperty Name="company_name" Relationship="Self.FK_client_company_name" FromRole="client" ToRole="company_name" />
+          <NavigationProperty Name="order" Relationship="Self.FK_order_client" FromRole="client" ToRole="order" />
+        </EntityType>
+        <EntityType Name="client_type">
+          <Key>
+            <PropertyRef Name="client_typeID" />
+          </Key>
+          <Property Name="client_typeID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="client_type1" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="client" Relationship="Self.FK_client_client_type" FromRole="client_type" ToRole="client" />
+        </EntityType>
+        <EntityType Name="company_name">
+          <Key>
+            <PropertyRef Name="company_nameID" />
+          </Key>
+          <Property Name="company_nameID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="company_name1" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="client" Relationship="Self.FK_client_company_name" FromRole="company_name" ToRole="client" />
+        </EntityType>
+        <EntityType Name="driver">
+          <Key>
+            <PropertyRef Name="driverID" />
+          </Key>
+          <Property Name="driverID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="surname" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="birthday_date" Type="DateTime" Precision="0" />
+          <Property Name="driving_license_category" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="experience" Type="Int32" />
+          <NavigationProperty Name="trip" Relationship="Self.FK_trip_driver" FromRole="driver" ToRole="trip" />
+        </EntityType>
+        <EntityType Name="order">
+          <Key>
+            <PropertyRef Name="orderID" />
+          </Key>
+          <Property Name="orderID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="clientID" Type="Int32" />
+          <Property Name="tripID" Type="Int32" />
+          <Property Name="price" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="date" Type="DateTime" Precision="0" />
+          <Property Name="order_statusID" Type="Int32" />
+          <Property Name="payment_typeID" Type="Int32" />
+          <Property Name="userID" Type="Int32" />
+          <NavigationProperty Name="client" Relationship="Self.FK_order_client" FromRole="order" ToRole="client" />
+          <NavigationProperty Name="order_status" Relationship="Self.FK_order_order_status" FromRole="order" ToRole="order_status" />
+          <NavigationProperty Name="payment_type" Relationship="Self.FK_order_payment_type" FromRole="order" ToRole="payment_type" />
+          <NavigationProperty Name="trip" Relationship="Self.FK_order_trip" FromRole="order" ToRole="trip" />
+          <NavigationProperty Name="Users" Relationship="Self.FK_order_Users" FromRole="order" ToRole="Users" />
+        </EntityType>
+        <EntityType Name="order_status">
+          <Key>
+            <PropertyRef Name="order_statusID" />
+          </Key>
+          <Property Name="order_statusID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="order_status1" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="order" Relationship="Self.FK_order_order_status" FromRole="order_status" ToRole="order" />
+        </EntityType>
+        <EntityType Name="payment_type">
+          <Key>
+            <PropertyRef Name="payment_typeID" />
+          </Key>
+          <Property Name="payment_typeID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="payment_type1" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="order" Relationship="Self.FK_order_payment_type" FromRole="payment_type" ToRole="order" />
+        </EntityType>
+        <EntityType Name="Roles">
+          <Key>
+            <PropertyRef Name="roleID" />
+          </Key>
+          <Property Name="roleID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="role" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Users" Relationship="Self.FK_Users_Roles" FromRole="Roles" ToRole="Users" />
+        </EntityType>
+        <EntityType Name="route">
+          <Key>
+            <PropertyRef Name="routeID" />
+          </Key>
+          <Property Name="routeID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="start_point" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="end_point" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="distance" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="trip" Relationship="Self.FK_trip_route" FromRole="route" ToRole="trip" />
+        </EntityType>
+        <EntityType Name="sysdiagrams">
+          <Key>
+            <PropertyRef Name="diagram_id" />
+          </Key>
+          <Property Name="name" Type="String" MaxLength="128" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="principal_id" Type="Int32" Nullable="false" />
+          <Property Name="diagram_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="version" Type="Int32" />
+          <Property Name="definition" Type="Binary" MaxLength="Max" FixedLength="false" />
+        </EntityType>
+        <EntityType Name="trip">
+          <Key>
+            <PropertyRef Name="tripID" />
+          </Key>
+          <Property Name="tripID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="date_trip" Type="DateTime" Precision="0" />
+          <Property Name="driverID" Type="Int32" />
+          <Property Name="autoID" Type="Int32" />
+          <Property Name="routeID" Type="Int32" />
+          <Property Name="trip_statusID" Type="Int32" />
+          <NavigationProperty Name="auto" Relationship="Self.FK_trip_auto" FromRole="trip" ToRole="auto" />
+          <NavigationProperty Name="driver" Relationship="Self.FK_trip_driver" FromRole="trip" ToRole="driver" />
+          <NavigationProperty Name="order" Relationship="Self.FK_order_trip" FromRole="trip" ToRole="order" />
+          <NavigationProperty Name="route" Relationship="Self.FK_trip_route" FromRole="trip" ToRole="route" />
+          <NavigationProperty Name="trip_status" Relationship="Self.FK_trip_trip_status" FromRole="trip" ToRole="trip_status" />
+        </EntityType>
+        <EntityType Name="trip_status">
+          <Key>
+            <PropertyRef Name="trip_statusID" />
+          </Key>
+          <Property Name="trip_statusID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="trip_status1" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="trip" Relationship="Self.FK_trip_trip_status" FromRole="trip_status" ToRole="trip" />
+        </EntityType>
+        <EntityType Name="Users">
+          <Key>
+            <PropertyRef Name="userID" />
+          </Key>
+          <Property Name="userID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Surname" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Login" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Password" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="roleID" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="order" Relationship="Self.FK_order_Users" FromRole="Users" ToRole="order" />
+          <NavigationProperty Name="Roles" Relationship="Self.FK_Users_Roles" FromRole="Users" ToRole="Roles" />
+        </EntityType>
+        <Association Name="FK_auto_auto_status">
+          <End Role="auto_status" Type="Self.auto_status" Multiplicity="0..1" />
+          <End Role="auto" Type="Self.auto" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="auto_status">
+              <PropertyRef Name="auto_statusID" />
+            </Principal>
+            <Dependent Role="auto">
+              <PropertyRef Name="auto_statusID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_auto_auto_type">
+          <End Role="auto_type" Type="Self.auto_type" Multiplicity="0..1" />
+          <End Role="auto" Type="Self.auto" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="auto_type">
+              <PropertyRef Name="auto_typeID" />
+            </Principal>
+            <Dependent Role="auto">
+              <PropertyRef Name="auto_typeID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_trip_auto">
+          <End Role="auto" Type="Self.auto" Multiplicity="0..1" />
+          <End Role="trip" Type="Self.trip" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="auto">
+              <PropertyRef Name="autoID" />
+            </Principal>
+            <Dependent Role="trip">
+              <PropertyRef Name="autoID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_client_client_type">
+          <End Role="client_type" Type="Self.client_type" Multiplicity="0..1" />
+          <End Role="client" Type="Self.client" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="client_type">
+              <PropertyRef Name="client_typeID" />
+            </Principal>
+            <Dependent Role="client">
+              <PropertyRef Name="client_typeID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_client_company_name">
+          <End Role="company_name" Type="Self.company_name" Multiplicity="0..1" />
+          <End Role="client" Type="Self.client" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="company_name">
+              <PropertyRef Name="company_nameID" />
+            </Principal>
+            <Dependent Role="client">
+              <PropertyRef Name="company_nameID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_order_client">
+          <End Role="client" Type="Self.client" Multiplicity="0..1" />
+          <End Role="order" Type="Self.order" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="client">
+              <PropertyRef Name="clientID" />
+            </Principal>
+            <Dependent Role="order">
+              <PropertyRef Name="clientID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_trip_driver">
+          <End Role="driver" Type="Self.driver" Multiplicity="0..1" />
+          <End Role="trip" Type="Self.trip" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="driver">
+              <PropertyRef Name="driverID" />
+            </Principal>
+            <Dependent Role="trip">
+              <PropertyRef Name="driverID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_order_order_status">
+          <End Role="order_status" Type="Self.order_status" Multiplicity="0..1" />
+          <End Role="order" Type="Self.order" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="order_status">
+              <PropertyRef Name="order_statusID" />
+            </Principal>
+            <Dependent Role="order">
+              <PropertyRef Name="order_statusID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_order_payment_type">
+          <End Role="payment_type" Type="Self.payment_type" Multiplicity="0..1" />
+          <End Role="order" Type="Self.order" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="payment_type">
+              <PropertyRef Name="payment_typeID" />
+            </Principal>
+            <Dependent Role="order">
+              <PropertyRef Name="payment_typeID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_order_trip">
+          <End Role="trip" Type="Self.trip" Multiplicity="0..1" />
+          <End Role="order" Type="Self.order" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="trip">
+              <PropertyRef Name="tripID" />
+            </Principal>
+            <Dependent Role="order">
+              <PropertyRef Name="tripID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_order_Users">
+          <End Role="Users" Type="Self.Users" Multiplicity="0..1" />
+          <End Role="order" Type="Self.order" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Users">
+              <PropertyRef Name="userID" />
+            </Principal>
+            <Dependent Role="order">
+              <PropertyRef Name="userID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Users_Roles">
+          <End Role="Roles" Type="Self.Roles" Multiplicity="1" />
+          <End Role="Users" Type="Self.Users" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Roles">
+              <PropertyRef Name="roleID" />
+            </Principal>
+            <Dependent Role="Users">
+              <PropertyRef Name="roleID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_trip_route">
+          <End Role="route" Type="Self.route" Multiplicity="0..1" />
+          <End Role="trip" Type="Self.trip" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="route">
+              <PropertyRef Name="routeID" />
+            </Principal>
+            <Dependent Role="trip">
+              <PropertyRef Name="routeID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_trip_trip_status">
+          <End Role="trip_status" Type="Self.trip_status" Multiplicity="0..1" />
+          <End Role="trip" Type="Self.trip" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="trip_status">
+              <PropertyRef Name="trip_statusID" />
+            </Principal>
+            <Dependent Role="trip">
+              <PropertyRef Name="trip_statusID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="Motor_companyEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="auto" EntityType="Self.auto" />
+          <EntitySet Name="auto_status" EntityType="Self.auto_status" />
+          <EntitySet Name="auto_type" EntityType="Self.auto_type" />
+          <EntitySet Name="client" EntityType="Self.client" />
+          <EntitySet Name="client_type" EntityType="Self.client_type" />
+          <EntitySet Name="company_name" EntityType="Self.company_name" />
+          <EntitySet Name="driver" EntityType="Self.driver" />
+          <EntitySet Name="order" EntityType="Self.order" />
+          <EntitySet Name="order_status" EntityType="Self.order_status" />
+          <EntitySet Name="payment_type" EntityType="Self.payment_type" />
+          <EntitySet Name="Roles" EntityType="Self.Roles" />
+          <EntitySet Name="route" EntityType="Self.route" />
+          <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" />
+          <EntitySet Name="trip" EntityType="Self.trip" />
+          <EntitySet Name="trip_status" EntityType="Self.trip_status" />
+          <EntitySet Name="Users" EntityType="Self.Users" />
+          <AssociationSet Name="FK_auto_auto_status" Association="Self.FK_auto_auto_status">
+            <End Role="auto_status" EntitySet="auto_status" />
+            <End Role="auto" EntitySet="auto" />
+          </AssociationSet>
+          <AssociationSet Name="FK_auto_auto_type" Association="Self.FK_auto_auto_type">
+            <End Role="auto_type" EntitySet="auto_type" />
+            <End Role="auto" EntitySet="auto" />
+          </AssociationSet>
+          <AssociationSet Name="FK_trip_auto" Association="Self.FK_trip_auto">
+            <End Role="auto" EntitySet="auto" />
+            <End Role="trip" EntitySet="trip" />
+          </AssociationSet>
+          <AssociationSet Name="FK_client_client_type" Association="Self.FK_client_client_type">
+            <End Role="client_type" EntitySet="client_type" />
+            <End Role="client" EntitySet="client" />
+          </AssociationSet>
+          <AssociationSet Name="FK_client_company_name" Association="Self.FK_client_company_name">
+            <End Role="company_name" EntitySet="company_name" />
+            <End Role="client" EntitySet="client" />
+          </AssociationSet>
+          <AssociationSet Name="FK_order_client" Association="Self.FK_order_client">
+            <End Role="client" EntitySet="client" />
+            <End Role="order" EntitySet="order" />
+          </AssociationSet>
+          <AssociationSet Name="FK_trip_driver" Association="Self.FK_trip_driver">
+            <End Role="driver" EntitySet="driver" />
+            <End Role="trip" EntitySet="trip" />
+          </AssociationSet>
+          <AssociationSet Name="FK_order_order_status" Association="Self.FK_order_order_status">
+            <End Role="order_status" EntitySet="order_status" />
+            <End Role="order" EntitySet="order" />
+          </AssociationSet>
+          <AssociationSet Name="FK_order_payment_type" Association="Self.FK_order_payment_type">
+            <End Role="payment_type" EntitySet="payment_type" />
+            <End Role="order" EntitySet="order" />
+          </AssociationSet>
+          <AssociationSet Name="FK_order_trip" Association="Self.FK_order_trip">
+            <End Role="trip" EntitySet="trip" />
+            <End Role="order" EntitySet="order" />
+          </AssociationSet>
+          <AssociationSet Name="FK_order_Users" Association="Self.FK_order_Users">
+            <End Role="Users" EntitySet="Users" />
+            <End Role="order" EntitySet="order" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Users_Roles" Association="Self.FK_Users_Roles">
+            <End Role="Roles" EntitySet="Roles" />
+            <End Role="Users" EntitySet="Users" />
+          </AssociationSet>
+          <AssociationSet Name="FK_trip_route" Association="Self.FK_trip_route">
+            <End Role="route" EntitySet="route" />
+            <End Role="trip" EntitySet="trip" />
+          </AssociationSet>
+          <AssociationSet Name="FK_trip_trip_status" Association="Self.FK_trip_trip_status">
+            <End Role="trip_status" EntitySet="trip_status" />
+            <End Role="trip" EntitySet="trip" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="Хранилище Motor_companyModelContainer" CdmEntityContainer="Motor_companyEntities">
+          <EntitySetMapping Name="auto">
+            <EntityTypeMapping TypeName="Motor_companyModel.auto">
+              <MappingFragment StoreEntitySet="auto">
+                <ScalarProperty Name="autoID" ColumnName="autoID" />
+                <ScalarProperty Name="gosnomer" ColumnName="gosnomer" />
+                <ScalarProperty Name="brand" ColumnName="brand" />
+                <ScalarProperty Name="model" ColumnName="model" />
+                <ScalarProperty Name="year" ColumnName="year" />
+                <ScalarProperty Name="probeg" ColumnName="probeg" />
+                <ScalarProperty Name="auto_statusID" ColumnName="auto_statusID" />
+                <ScalarProperty Name="auto_typeID" ColumnName="auto_typeID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="auto_status">
+            <EntityTypeMapping TypeName="Motor_companyModel.auto_status">
+              <MappingFragment StoreEntitySet="auto_status">
+                <ScalarProperty Name="auto_statusID" ColumnName="auto_statusID" />
+                <ScalarProperty Name="status" ColumnName="status" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="auto_type">
+            <EntityTypeMapping TypeName="Motor_companyModel.auto_type">
+              <MappingFragment StoreEntitySet="auto_type">
+                <ScalarProperty Name="auto_typeID" ColumnName="auto_typeID" />
+                <ScalarProperty Name="auto_type1" ColumnName="auto_type" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="client">
+            <EntityTypeMapping TypeName="Motor_companyModel.client">
+              <MappingFragment StoreEntitySet="client">
+                <ScalarProperty Name="clientID" ColumnName="clientID" />
+                <ScalarProperty Name="client_typeID" ColumnName="client_typeID" />
+                <ScalarProperty Name="company_nameID" ColumnName="company_nameID" />
+                <ScalarProperty Name="contact_person" ColumnName="contact_person" />
+                <ScalarProperty Name="phone_number" ColumnName="phone_number" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="client_type">
+            <EntityTypeMapping TypeName="Motor_companyModel.client_type">
+              <MappingFragment StoreEntitySet="client_type">
+                <ScalarProperty Name="client_typeID" ColumnName="client_typeID" />
+                <ScalarProperty Name="client_type1" ColumnName="client_type" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="company_name">
+            <EntityTypeMapping TypeName="Motor_companyModel.company_name">
+              <MappingFragment StoreEntitySet="company_name">
+                <ScalarProperty Name="company_nameID" ColumnName="company_nameID" />
+                <ScalarProperty Name="company_name1" ColumnName="company_name" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="driver">
+            <EntityTypeMapping TypeName="Motor_companyModel.driver">
+              <MappingFragment StoreEntitySet="driver">
+                <ScalarProperty Name="driverID" ColumnName="driverID" />
+                <ScalarProperty Name="name" ColumnName="name" />
+                <ScalarProperty Name="surname" ColumnName="surname" />
+                <ScalarProperty Name="birthday_date" ColumnName="birthday_date" />
+                <ScalarProperty Name="driving_license_category" ColumnName="driving_license_category" />
+                <ScalarProperty Name="experience" ColumnName="experience" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="order">
+            <EntityTypeMapping TypeName="Motor_companyModel.order">
+              <MappingFragment StoreEntitySet="order">
+                <ScalarProperty Name="orderID" ColumnName="orderID" />
+                <ScalarProperty Name="clientID" ColumnName="clientID" />
+                <ScalarProperty Name="tripID" ColumnName="tripID" />
+                <ScalarProperty Name="price" ColumnName="price" />
+                <ScalarProperty Name="date" ColumnName="date" />
+                <ScalarProperty Name="order_statusID" ColumnName="order_statusID" />
+                <ScalarProperty Name="payment_typeID" ColumnName="payment_typeID" />
+                <ScalarProperty Name="userID" ColumnName="userID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="order_status">
+            <EntityTypeMapping TypeName="Motor_companyModel.order_status">
+              <MappingFragment StoreEntitySet="order_status">
+                <ScalarProperty Name="order_statusID" ColumnName="order_statusID" />
+                <ScalarProperty Name="order_status1" ColumnName="order_status" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="payment_type">
+            <EntityTypeMapping TypeName="Motor_companyModel.payment_type">
+              <MappingFragment StoreEntitySet="payment_type">
+                <ScalarProperty Name="payment_typeID" ColumnName="payment_typeID" />
+                <ScalarProperty Name="payment_type1" ColumnName="payment_type" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Roles">
+            <EntityTypeMapping TypeName="Motor_companyModel.Roles">
+              <MappingFragment StoreEntitySet="Roles">
+                <ScalarProperty Name="roleID" ColumnName="roleID" />
+                <ScalarProperty Name="role" ColumnName="role" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="route">
+            <EntityTypeMapping TypeName="Motor_companyModel.route">
+              <MappingFragment StoreEntitySet="route">
+                <ScalarProperty Name="routeID" ColumnName="routeID" />
+                <ScalarProperty Name="start_point" ColumnName="start_point" />
+                <ScalarProperty Name="end_point" ColumnName="end_point" />
+                <ScalarProperty Name="distance" ColumnName="distance" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="sysdiagrams">
+            <EntityTypeMapping TypeName="Motor_companyModel.sysdiagrams">
+              <MappingFragment StoreEntitySet="sysdiagrams">
+                <ScalarProperty Name="name" ColumnName="name" />
+                <ScalarProperty Name="principal_id" ColumnName="principal_id" />
+                <ScalarProperty Name="diagram_id" ColumnName="diagram_id" />
+                <ScalarProperty Name="version" ColumnName="version" />
+                <ScalarProperty Name="definition" ColumnName="definition" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="trip">
+            <EntityTypeMapping TypeName="Motor_companyModel.trip">
+              <MappingFragment StoreEntitySet="trip">
+                <ScalarProperty Name="tripID" ColumnName="tripID" />
+                <ScalarProperty Name="date_trip" ColumnName="date_trip" />
+                <ScalarProperty Name="driverID" ColumnName="driverID" />
+                <ScalarProperty Name="autoID" ColumnName="autoID" />
+                <ScalarProperty Name="routeID" ColumnName="routeID" />
+                <ScalarProperty Name="trip_statusID" ColumnName="trip_statusID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="trip_status">
+            <EntityTypeMapping TypeName="Motor_companyModel.trip_status">
+              <MappingFragment StoreEntitySet="trip_status">
+                <ScalarProperty Name="trip_statusID" ColumnName="trip_statusID" />
+                <ScalarProperty Name="trip_status1" ColumnName="trip_status" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Users">
+            <EntityTypeMapping TypeName="Motor_companyModel.Users">
+              <MappingFragment StoreEntitySet="Users">
+                <ScalarProperty Name="userID" ColumnName="userID" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="Surname" ColumnName="Surname" />
+                <ScalarProperty Name="Login" ColumnName="Login" />
+                <ScalarProperty Name="Password" ColumnName="Password" />
+                <ScalarProperty Name="roleID" ColumnName="roleID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="Нет" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>
