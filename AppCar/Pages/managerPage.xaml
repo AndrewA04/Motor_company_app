@@ -64,10 +64,17 @@
                                     <ColumnDefinition Width="Auto"/>
                                 </Grid.ColumnDefinitions>
 
-                                <!-- Содержимое будет меняться в зависимости от типа данных -->
-                                <TextBlock Text="{Binding DisplayText}" Grid.Column="0" VerticalAlignment="Center"/>
+                                <!-- Показываем brand, model и license_plate (gosnomer) -->
+                                <StackPanel Grid.Column="0" Orientation="Vertical">
+                                    <TextBlock>
+                            <Run Text="{Binding brand}" FontWeight="Bold"/>
+                            <Run Text=" "/>
+                            <Run Text="{Binding model}"/>
+                                    </TextBlock>
+                                    <TextBlock Text="{Binding gosnomer}" Foreground="Gray" FontSize="12"/>
+                                </StackPanel>
 
-                                
+
                             </Grid>
                         </Border>
                     </DataTemplate>

@@ -13,7 +13,18 @@ namespace AppCar.Pages
         public managerPage()
         {
             InitializeComponent();
-          
+            LoadCars();
+        }
+
+        private void LoadCars()
+        {
+            using (var db = new Motor_companyEntities())
+            {
+                // Просто получаем список машин и привязываем к ListBox
+                var cars = db.auto.ToList();
+                DataListBoxMP.ItemsSource = cars;
+            }
         }
     }
+    
 }
