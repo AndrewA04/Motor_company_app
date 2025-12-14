@@ -17,6 +17,7 @@ namespace AppCar.AppData
             private CurrentUser() { }
 
             public string Name { get; set; }
+            public string Surname { get; set; }
             public int userID { get; set; }
             public int roleID { get; set; }
           

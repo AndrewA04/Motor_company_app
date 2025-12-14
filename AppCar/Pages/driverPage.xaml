@@ -23,13 +23,24 @@
                         <ScaleTransform ScaleY="3"></ScaleTransform>
                     </Separator.RenderTransform>
                 </Separator>
-                <Button x:Name="BtnMyInfoDP" Content="Мои данные" HorizontalContentAlignment="Left" HorizontalAlignment="Left"
+                <Button x:Name="BtnMyInfoDP" Content="Отчеты" HorizontalContentAlignment="Left" HorizontalAlignment="Left"
                 FontWeight="SemiBold" Margin="10 5 10 0" Padding="10" Height="40" Width="180"
-                Background="{x:Null}" BorderBrush="{x:Null}" Foreground="White"/>
-                <Button x:Name="BtnMyRoutsDP" Content="Мои поездки" HorizontalContentAlignment="Left" HorizontalAlignment="Left"
+                Background="{x:Null}" BorderBrush="{x:Null}" Foreground="White"
+                Click="BtnMyInfoDP_Click"/>
+
+                <Button x:Name="BtnMyRoutsDP" Content="Создать QR-код" HorizontalContentAlignment="Left" HorizontalAlignment="Left"
                 FontWeight="SemiBold" Margin="10 5 10 0" Padding="10" Height="40" Width="180" 
-                Background="{x:Null}" BorderBrush="{x:Null}" Foreground="White"/>
-               
+                Background="{x:Null}" BorderBrush="{x:Null}" Foreground="White"
+                Click="BtnMyRoutsDP_Click"/>
+
+                <Separator Background="#FFA3A3A3" Margin="20 0">
+                    <Separator.RenderTransform>
+                        <ScaleTransform ScaleY="5"></ScaleTransform>
+                    </Separator.RenderTransform>
+                </Separator>
+                <Button x:Name="btnExitMP" Content="Выйти" HorizontalContentAlignment="Left" HorizontalAlignment="Left"
+    FontWeight="SemiBold" Margin="15 50 10 0" Padding="10" Height="40" Width="180"
+    Background="{x:Null}" BorderBrush="{x:Null}" Foreground="White" Click="btnExitDP_Click" />
             </StackPanel>
         </Border>
 
@@ -37,28 +48,121 @@
         <Grid Grid.Column="1" Margin="10">
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
                 <RowDefinition Height="*"/>
             </Grid.RowDefinitions>
 
-            <!-- Заголовок -->
-            <TextBlock x:Name="ListTitleDP" Text="Заказы" FontSize="18" FontWeight="Bold" Grid.Row="0" Margin="0 0 0 10"/>
+            <!-- Заголовок и приветствие -->
+            <Grid Grid.Row="0" Margin="0 0 0 10">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Заголовок -->
+                <TextBlock x:Name="ListTitleDP" Text="Мои поездки" 
+                          FontSize="18" FontWeight="Bold" Grid.Column="0"
+                          VerticalAlignment="Center"/>
+
+                <!-- Приветствие -->
+                <TextBlock x:Name="WelcomeTextDP" Grid.Column="2" 
+                          HorizontalAlignment="Right" VerticalAlignment="Center"
+                          FontSize="12" Foreground="#FF0D6535">
+                    <TextBlock.Inlines>
+                        <Run Text="Приветствую водитель, "/>
+                        <Run x:Name="UserNameRunDP" Text="Имя" FontWeight="Bold"/>
+                    </TextBlock.Inlines>
+                </TextBlock>
+            </Grid>
+
+            <!-- QR-код (изначально скрыт) -->
+            <Border x:Name="QrCodeBorder" Grid.Row="1" 
+                    BorderBrush="LightGray" 
+                    BorderThickness="1" 
+                    Padding="10"
+                    Margin="0 0 0 20"
+                    Background="White"
+                    HorizontalAlignment="Center"
+                    Visibility="Collapsed">
+                <StackPanel>
+                    <TextBlock Text="QR-код отчета" 
+                               FontWeight="Bold" 
+                               HorizontalAlignment="Center"
+                               Margin="0 0 0 5"/>
+                    <Image x:Name="imgQr" 
+                           Width="200" 
+                           Height="200"
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Center"/>
+                    <TextBlock x:Name="qrInfoText" 
+                               Text="QR-код создан"
+                               HorizontalAlignment="Center"
+                               Margin="0 5 0 0"
+                               FontSize="12"
+                               Foreground="Gray"/>
+                </StackPanel>
+            </Border>
 
             <!-- ListBox с данными -->
-            <ListBox x:Name="DataListBoxDP" Grid.Row="1" 
-                     ScrollViewer.VerticalScrollBarVisibility="Auto"
-                     >
+            <ListBox x:Name="DataListBoxDP" Grid.Row="2" 
+                     ScrollViewer.VerticalScrollBarVisibility="Auto">
                 <ListBox.ItemTemplate>
                     <DataTemplate>
-                        <Border BorderBrush="LightGray" BorderThickness="0 0 0 1" Padding="10 5">
+                        <Border BorderBrush="LightGray" BorderThickness="0 0 0 1" Padding="10 5" Margin="0 0 0 5">
                             <Grid>
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="*"/>
                                     <ColumnDefinition Width="Auto"/>
                                 </Grid.ColumnDefinitions>
 
-                                <!-- Содержимое будет меняться в зависимости от типа данных -->
-                                <TextBlock Text="{Binding DisplayText}" Grid.Column="0" VerticalAlignment="Center"/>
+                                <!-- Отображение данных поездки -->
+                                <StackPanel Grid.Column="0">
+                                    <TextBlock Text="{Binding DisplayText}" 
+                                               FontWeight="Bold" 
+                                               FontSize="14" 
+                                               Margin="0 0 0 5"
+                                               TextWrapping="Wrap"/>
 
+                                    <!-- Дополнительная информация -->
+                                    <StackPanel Orientation="Horizontal" Margin="0 5 0 0">
+                                        <TextBlock Text="Клиент: " 
+                                                   FontWeight="SemiBold"
+                                                   Foreground="#FF0D6535"/>
+                                        <TextBlock Text="{Binding ClientName}"
+                                                   Margin="5 0 0 0"/>
+                                    </StackPanel>
+
+                                    <StackPanel Orientation="Horizontal" Margin="0 2 0 0">
+                                        <TextBlock Text="Стоимость: " 
+                                                   FontWeight="SemiBold"
+                                                   Foreground="#FF0D6535"/>
+                                        <TextBlock Text="{Binding price}"
+                                                   Margin="5 0 0 0"/>
+                                        <TextBlock Text=" руб."/>
+                                    </StackPanel>
+
+                                    <StackPanel Orientation="Horizontal" Margin="0 2 0 0">
+                                        <TextBlock Text="Дата: " 
+                                                   FontWeight="SemiBold"
+                                                   Foreground="#FF0D6535"/>
+                                        <TextBlock Text="{Binding FormattedDate}"
+                                                   Margin="5 0 0 0"/>
+                                    </StackPanel>
+                                </StackPanel>
+
+                                <!-- Кнопка PDF отчета -->
+                                <Button Grid.Column="1" 
+                                        Content="PDF отчет" 
+                                        Background="#FF0D6535"
+                                        Foreground="White"
+                                        FontWeight="SemiBold"
+                                        Padding="10 5"
+                                        Margin="10 0 0 0"
+                                        VerticalAlignment="Center"
+                                        Height="30"
+                                        Tag="{Binding}"
+                                        Click="BtnPdfReport_Click"/>
 
                             </Grid>
                         </Border>

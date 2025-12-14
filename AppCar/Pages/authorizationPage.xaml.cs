@@ -37,6 +37,7 @@ namespace AppCar.Pages
                 else
                 {
                     CurrentUser.Instance.Name = userObj.Name;
+                    CurrentUser.Instance.Surname = userObj.Surname;
                     CurrentUser.Instance.userID = userObj.userID;
                     CurrentUser.Instance.roleID = userObj.roleID;
 
@@ -52,7 +53,7 @@ namespace AppCar.Pages
                                 "Успешный вход", MessageBoxButton.OK, MessageBoxImage.Information);
                             NavigationService.Navigate(new driverPage());
                             break;
-                        
+
                         default:
                             MessageBox.Show("Ваша роль не определена! Обратитесь к администратору.",
                                 "Неизвестная роль", MessageBoxButton.OK, MessageBoxImage.Warning);
@@ -78,7 +79,5 @@ namespace AppCar.Pages
 
 
         }
-        }
     }
-
-
+}
