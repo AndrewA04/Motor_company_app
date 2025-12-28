@@ -209,8 +209,7 @@ namespace AppCar.Pages
                 // Генерируем QR-код
                 LoadQR();
 
-                MessageBox.Show("QR-код отчета создан", "Информация",
-                    MessageBoxButton.OK, MessageBoxImage.Information);
+               
             }
             catch (Exception ex)
             {
@@ -219,16 +218,7 @@ namespace AppCar.Pages
             }
         }
 
-        // Метод создания пустого PDF с логотипом
-        // Метод создания PDF с логотипом
-        // Метод создания PDF с логотипом
-        // Метод создания PDF с логотипом
-        // Метод создания PDF с логотипом
-        // Метод создания PDF с логотипом
-        // Метод создания PDF с логотипом
-        // Метод создания PDF с логотипом
-        // Метод создания PDF с логотипом
-        // Метод создания PDF с логотипом
+       
         // Метод создания PDF с логотипом
         private void CreateEmptyPdfWithLogo(DriverOrderViewModel order)
         {

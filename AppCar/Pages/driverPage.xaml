@@ -39,8 +39,8 @@
                     </Separator.RenderTransform>
                 </Separator>
                 <Button x:Name="btnExitMP" Content="Выйти" HorizontalContentAlignment="Left" HorizontalAlignment="Left"
-    FontWeight="SemiBold" Margin="15 50 10 0" Padding="10" Height="40" Width="180"
-    Background="{x:Null}" BorderBrush="{x:Null}" Foreground="White" Click="btnExitDP_Click" />
+                FontWeight="SemiBold" Margin="15 50 10 0" Padding="10" Height="40" Width="180"
+                Background="{x:Null}" BorderBrush="{x:Null}" Foreground="White" Click="btnExitDP_Click" />
             </StackPanel>
         </Border>
 

@@ -4,18 +4,18 @@
   <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
     <!-- Diagram content (shape and connector positions) -->
     <edmx:Diagrams>
-      <Diagram DiagramId="2d6e0831ccde4c5bbf255a4af9c3aef6" Name="Diagram1" ZoomLevel="48">
+      <Diagram DiagramId="2d6e0831ccde4c5bbf255a4af9c3aef6" Name="Diagram1" ZoomLevel="52">
         <EntityTypeShape EntityType="Motor_companyModel.auto" Width="1.5" PointX="3" PointY="1.25" IsExpanded="true" />
         <EntityTypeShape EntityType="Motor_companyModel.auto_status" Width="1.5" PointX="0.75" PointY="2" IsExpanded="true" />
         <EntityTypeShape EntityType="Motor_companyModel.auto_type" Width="1.5" PointX="0.75" PointY="6" IsExpanded="true" />
         <EntityTypeShape EntityType="Motor_companyModel.client" Width="1.5" PointX="7.375" PointY="5" IsExpanded="true" />
-        <EntityTypeShape EntityType="Motor_companyModel.client_type" Width="1.5" PointX="8.375" PointY="8.875" IsExpanded="true" />
-        <EntityTypeShape EntityType="Motor_companyModel.company_name" Width="1.5" PointX="10.75" PointY="7.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="Motor_companyModel.client_type" Width="1.5" PointX="7.875" PointY="9.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="Motor_companyModel.company_name" Width="1.5" PointX="9.25" PointY="7.125" IsExpanded="true" />
         <EntityTypeShape EntityType="Motor_companyModel.driver" Width="1.5" PointX="3" PointY="5.875" IsExpanded="true" />
         <EntityTypeShape EntityType="Motor_companyModel.order" Width="1.5" PointX="7.5" PointY="1" IsExpanded="true" />
         <EntityTypeShape EntityType="Motor_companyModel.order_status" Width="1.5" PointX="9.625" PointY="1.125" IsExpanded="true" />
         <EntityTypeShape EntityType="Motor_companyModel.payment_type" Width="1.5" PointX="9.125" PointY="5" IsExpanded="true" />
-        <EntityTypeShape EntityType="Motor_companyModel.Roles" Width="1.5" PointX="13.125" PointY="3.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="Motor_companyModel.Roles" Width="1.5" PointX="11.125" PointY="6.5" IsExpanded="true" />
         <EntityTypeShape EntityType="Motor_companyModel.route" Width="1.5" PointX="3" PointY="9" IsExpanded="true" />
         <EntityTypeShape EntityType="Motor_companyModel.sysdiagrams" Width="1.5" PointX="5.5" PointY="5.125" IsExpanded="true" />
         <EntityTypeShape EntityType="Motor_companyModel.trip" Width="1.5" PointX="5.25" PointY="1.25" IsExpanded="true" />
